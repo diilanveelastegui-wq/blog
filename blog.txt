@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Título del Blog — Tu artículo</title>
+  <meta name="description" content="Breve descripción del artículo para SEO (150-160 caracteres)." />
+  <!-- Open Graph / Social preview -->
+  <meta property="og:title" content="Título del Blog — Tu artículo" />
+  <meta property="og:description" content="Breve descripción para redes sociales." />
+  <meta property="og:type" content="article" />
+  <meta property="og:image" content="og-image.jpg" />
+  <meta name="author" content="Tu Nombre" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--muted:#94a3b8;--accent:#2563eb;--glass:rgba(255,255,255,0.04)}
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,'Helvetica Neue',Arial;line-height:1.6;margin:0;background:linear-gradient(180deg,#071127 0%, #071726 100%);color:#e6eef8;-webkit-font-smoothing:antialiased}
+    .container{max-width:900px;margin:40px auto;padding:24px}
+    header{display:flex;align-items:center;gap:16px;margin-bottom:24px}
+    .brand{display:flex;flex-direction:column}
+    .site-title{font-weight:700;font-size:20px;color:#fff;margin:0}
+    .site-sub{font-size:13px;color:var(--muted);margin-top:4px}
+
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));border-radius:14px;padding:26px;box-shadow:0 6px 18px rgba(2,6,23,0.6);}
+
+    .hero{display:grid;grid-template-columns:1fr;gap:18px}
+    .hero h1{font-size:28px;margin:0 0 6px 0}
+    .meta{color:var(--muted);font-size:14px;margin-bottom:12px}
+    .cover{width:100%;height:360px;border-radius:10px;object-fit:cover;background:linear-gradient(90deg,#0b1220,#061228);display:block}
+
+    article p{margin:14px 0;font-size:17px;color:#d8e8ff}
+    article h2{margin:24px 0 12px 0;color:#fff}
+    blockquote{border-left:4px solid var(--accent);padding:8px 16px;background:var(--glass);border-radius:8px;color:#d0e6ff}
+    .author{display:flex;align-items:center;gap:12px;margin-top:18px}
+    .avatar{width:48px;height:48px;border-radius:50%;background:#123;padding:4px;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+
+    .toc{margin-top:18px;padding:12px;border-radius:10px;background:rgba(255,255,255,0.02);font-size:14px;color:var(--muted)}
+
+    footer{margin-top:22px;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;align-items:center}
+
+    /* responsive */
+    @media(min-width:880px){
+      .hero{grid-template-columns:1fr}
+      .cover{height:420px}
+    }
+
+    /* small UI bits */
+    .toolbar{display:flex;gap:8px;align-items:center}
+    .btn{padding:8px 12px;border-radius:10px;background:transparent;border:1px solid rgba(255,255,255,0.06);cursor:pointer;font-weight:600}
+    .btn-primary{background:linear-gradient(90deg,var(--accent),#1e90ff);border:none;color:white}
+    .reading-progress{position:fixed;left:0;top:0;height:4px;background:linear-gradient(90deg,#34d399,#60a5fa);width:0%;z-index:60}
+
+  </style>
+</head>
+<body>
+  <div class="reading-progress" id="readingProgress"></div>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="site-title">Mi Blog Bonito</div>
+        <div class="site-sub">Historias claras, publicaciones útiles</div>
+      </div>
+      <div style="margin-left:auto" class="toolbar">
+        <button class="btn" id="toggleThemeBtn">Modo claro</button>
+        <button class="btn btn-primary" id="copyLinkBtn">Copiar enlace</button>
+      </div>
+    </header>
+
+    <main class="card">
+      <section class="hero">
+        <h1 id="postTitle">Título del artículo: Pon aquí tu tema</h1>
+        <div class="meta">Publicado el <time datetime="2025-10-24">24 octubre, 2025</time> • 5 min de lectura • Por <strong>Tu Nombre</strong></div>
+        <img src="cover.jpg" alt="Imagen de portada" class="cover" id="coverImage">
+
+        <div class="toc">Índice: <a href="#">Introducción</a> · <a href="#">Desarrollo</a> · <a href="#">Conclusión</a></div>
+      </section>
+
+      <article>
+        <h2>Introducción</h2>
+        <p>Este es un párrafo de ejemplo escrito en lenguaje natural, claro y cercano. Aquí introduces el tema con gancho: ¿por qué importa?, ¿qué descubrirá el lector?</p>
+
+        <h2>Desarrollo</h2>
+        <p>Explica el punto principal. Divide en subtítulos si es necesario. Incluye ejemplos concretos, datos sencillos y, si corresponde, pasos que el lector pueda seguir.</p>
+
+        <blockquote>Consejo práctico: usa listas y subtítulos para facilitar la lectura. A la gente le gusta leer en diagonal.</blockquote>
+
+        <h2>Conclusión</h2>
+        <p>Recapitula y termina con una llamada a la acción: suscribirse, comentar, compartir o aplicar lo aprendido.</p>
+
+        <div class="author">
+          <div class="avatar">TN</div>
+          <div>
+            <div style="font-weight:700">Tu Nombre</div>
+            <div style="font-size:13px;color:var(--muted)">Autor • Especialista en [tema]</div>
+          </div>
+        </div>
+      </article>
+
+      <footer>
+        <div>¿Te gustó? Comparte este artículo.</div>
+        <div>© <span id="year"></span> Mi Blog Bonito</div>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    // small helpers: reading progress, copy link, toggle theme
+    const progress = document.getElementById('readingProgress');
+    window.addEventListener('scroll', ()=>{
+      const h = document.documentElement;
+      const percent = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+      progress.style.width = Math.min(100, Math.max(0, percent)) + '%';
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    document.getElementById('copyLinkBtn').addEventListener('click', ()=>{
+      navigator.clipboard.writeText(location.href).then(()=>{
+        alert('Enlace copiado al portapapeles.');
+      }).catch(()=>{alert('No se pudo copiar el enlace (quizá estás en archivo local).')});
+    });
+
+    const toggleBtn = document.getElementById('toggleThemeBtn');
+    toggleBtn.addEventListener('click', ()=>{
+      if(document.documentElement.style.filter){
+        document.documentElement.style.filter='';
+        toggleBtn.textContent='Modo claro';
+      } else {
+        document.documentElement.style.filter='invert(1) hue-rotate(180deg)';
+        toggleBtn.textContent='Modo oscuro';
+      }
+    });
+
+    // small safety: if opened as a file://, show hint
+    if(location.protocol === 'file:'){
+      console.info('Estás abriendo el archivo localmente (file://). Para algunas funciones provoca limitaciones con permisos o imágenes.');
+    }
+  </script>
+</body>
+</html>
